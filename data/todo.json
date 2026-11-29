@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-23T16:19:02",
+  "updated": "2026-11-29T10:53:21",
   "sections": [
     "下一步",
     "内容与编排",
@@ -109,22 +109,6 @@
     {
       "id": "t13",
       "text": "**`_MixinBootstrap-1.1.0.jar`**：Cleanroom 自带 Mixin，这个 Forge 时代 bootstrap 属多余，是冲突常见诱因",
-      "section": "技术债",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
-    {
-      "id": "t14",
-      "text": "**[神秘之日本刀] mcmod.info 非法 JSON**（`credits` 写成数组）→ 元数据被忽略，依赖声明失效；文件名还带中文",
-      "section": "技术债",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
-    {
-      "id": "t15",
-      "text": "**两个 jar 文件名违规**：`拔刀剑拟态1.12.2 0.2.jar`、`JRFTL[1.12.2]-1.1.jar` → 改 ASCII",
       "section": "技术债",
       "done": false,
       "created": "2026-11-23T16:12:37",
