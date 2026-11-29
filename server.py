@@ -486,7 +486,7 @@ function makeEditor(target, mountId, hint, check, extra){
 }
 
 ED.tips  = makeEditor('tips',  'tab-tips',  '<b>tips.cfg · customTips</b>：一行一条，支持 § 与 &amp; 颜色代码。保存只替换这个多行块，文件其它设置不受影响。', true);
-ED.title = makeEditor('title', 'tab-title', '<b>bettertitlescreen.cfg · Text</b>：主菜单左侧的多行文本，支持 § 颜色代码。', true);
+ED.title = makeEditor('title', 'tab-title', '<b>bettertitlescreen.cfg · Text</b>：主菜单左侧的多行文本，支持 § 颜色代码。', true, previewExtra('pv-title', '§ 颜色代码'));
 /* 富文本速查表：防止忘了怎么写 */
 const MC_COLORS={'0':'#000000','1':'#0000aa','2':'#00aa00','3':'#00aaaa','4':'#aa0000','5':'#aa00aa',
   '6':'#ffaa00','7':'#aaaaaa','8':'#555555','9':'#5555ff','a':'#55ff55','b':'#55ffff',
@@ -499,7 +499,7 @@ function mcRich(text){
   for(const line of lines){
     let html='';
     for(let i=0;i<line.length;i++){
-      if(line[i]==='&' && i+1<line.length){
+      if((line[i]==='&' || line[i]==='§') && i+1<line.length){
         const c=line[++i].toLowerCase();
         if(MC_COLORS[c]){ color=MC_COLORS[c]; }
         else if(c==='l'){ bold=true; }
@@ -508,7 +508,7 @@ function mcRich(text){
         else if(c==='m'){ strike=true; }
         else if(c==='k'){ html+='<span style="opacity:.45">?</span>'; continue; }
         else if(c==='r'){ color=null; bold=italic=under=strike=false; }
-        else { html+=esc('&'+c); }
+        else { html+=esc(line[i-1]+c); }
         continue;
       }
       const style=`${color?'color:'+color+';':''}${bold?'font-weight:700;':''}${italic?'font-style:italic;':''}${under?'text-decoration:underline;':''}`;
@@ -519,6 +519,23 @@ function mcRich(text){
     out.push(html);
   }
   return out.join('\n');
+}
+
+/* 通用预览面板：右侧显示，随输入实时刷新 */
+function previewExtra(id, hint){
+  const side = `<div class="pvside"><div class="h">实时预览${hint ? ' · ' + hint : ''}</div><div id="${id}"></div></div>`;
+  return {
+    side: side,
+    wire(box, el){
+      const pv = el.querySelector('#'+id);
+      const paint = () => {
+        if(!pv) return;
+        pv.innerHTML = mcRich(box.value) || '<span style="color:#4a5563">（空）</span>';
+      };
+      box.addEventListener('input', paint);
+      paint();
+    }
+  };
 }
 
 const ABOUT_EXTRA = (function(){
