@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-29T10:53:21",
+  "updated": "2026-11-29T16:57:01",
   "sections": [
     "下一步",
     "内容与编排",
@@ -10,22 +10,6 @@
     "多人"
   ],
   "items": [
-    {
-      "id": "t1",
-      "text": "**拔刀剑 JEI / HEI 合成表错乱修复**（下一个 mod）",
-      "section": "下一步",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
-    {
-      "id": "t2",
-      "text": "**赤霄 tooltip**：写一条配得上\"老祖的剑\"的霸气描述（内容待拟）",
-      "section": "内容与编排",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
     {
       "id": "t3",
       "text": "**每日任务实现**：策划已完成（`MFn's Daily Task 与 Currency 策划 v0.1.md`），v0.1 待开发",
@@ -59,57 +43,9 @@
       "doneAt": null
     },
     {
-      "id": "t7",
-      "text": "**模型替换**：外包模型交付后替换 `chixiao.obj` + 自绘 `chixiao.png`（只动发布资源，实验在工作区）",
-      "section": "模型与美术",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
-    {
-      "id": "t8",
-      "text": "**mod ICON**：模型定稿后用 Blender 正交烤制赤零视图，产出 128×128 透明 PNG",
-      "section": "模型与美术",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
-    {
       "id": "t9",
       "text": "**上传平台**：Sleeptime / MFnAbout / BladeIcons 尚未上传 CurseForge / Modrinth（需手动）",
       "section": "发布",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
-    {
-      "id": "t10",
-      "text": "**`mods\\1.12.2\\` 双份 Scala 库**：`scala-library-3.8.4` + `3.10.0` 并存，`scala-parser-combinators` 也有两份。",
-      "section": "技术债",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
-    {
-      "id": "t11",
-      "text": "**`celeritasdynamiclights-1.2.11`**：Celeritas 专用，当前用 Nothirium 未装 Celeritas，属\"随时可能引爆\" → 建议删",
-      "section": "技术债",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
-    {
-      "id": "t12",
-      "text": "**`!!!CrashAssistant 1.11.12`**：Java 25 上 `AbstractMethodError: oshi...`，且没能生成 crash report → 升级或移除",
-      "section": "技术债",
-      "done": false,
-      "created": "2026-11-23T16:12:37",
-      "doneAt": null
-    },
-    {
-      "id": "t13",
-      "text": "**`_MixinBootstrap-1.1.0.jar`**：Cleanroom 自带 Mixin，这个 Forge 时代 bootstrap 属多余，是冲突常见诱因",
-      "section": "技术债",
       "done": false,
       "created": "2026-11-23T16:12:37",
       "doneAt": null
@@ -155,5 +91,70 @@
       "doneAt": null
     }
   ],
-  "archive": []
+  "archive": [
+    {
+      "id": "t2",
+      "text": "**赤霄 tooltip**：写一条配得上\"老祖的剑\"的霸气描述（内容待拟）",
+      "section": "内容与编排",
+      "done": true,
+      "created": "2026-11-23T16:12:37",
+      "doneAt": "2026-11-29T16:55:53"
+    },
+    {
+      "id": "t7",
+      "text": "**模型替换**：外包模型交付后替换 `chixiao.obj` + 自绘 `chixiao.png`（只动发布资源，实验在工作区）",
+      "section": "模型与美术",
+      "done": true,
+      "created": "2026-11-23T16:12:37",
+      "doneAt": "2026-11-29T16:56:06"
+    },
+    {
+      "id": "t8",
+      "text": "**mod ICON**：模型定稿后用 Blender 正交烤制赤零视图，产出 128×128 透明 PNG",
+      "section": "模型与美术",
+      "done": true,
+      "created": "2026-11-23T16:12:37",
+      "doneAt": "2026-11-29T16:56:09"
+    },
+    {
+      "id": "t10",
+      "text": "**`mods\\1.12.2\\` 双份 Scala 库**：`scala-library-3.8.4` + `3.10.0` 并存，`scala-parser-combinators` 也有两份。",
+      "section": "技术债",
+      "done": true,
+      "created": "2026-11-23T16:12:37",
+      "doneAt": "2026-11-29T16:56:19"
+    },
+    {
+      "id": "t11",
+      "text": "**`celeritasdynamiclights-1.2.11`**：Celeritas 专用，当前用 Nothirium 未装 Celeritas，属\"随时可能引爆\" → 建议删",
+      "section": "技术债",
+      "done": true,
+      "created": "2026-11-23T16:12:37",
+      "doneAt": "2026-11-29T16:56:41"
+    },
+    {
+      "id": "t12",
+      "text": "**`!!!CrashAssistant 1.11.12`**：Java 25 上 `AbstractMethodError: oshi...`，且没能生成 crash report → 升级或移除",
+      "section": "技术债",
+      "done": true,
+      "created": "2026-11-23T16:12:37",
+      "doneAt": "2026-11-29T16:56:40"
+    },
+    {
+      "id": "t13",
+      "text": "**`_MixinBootstrap-1.1.0.jar`**：Cleanroom 自带 Mixin，这个 Forge 时代 bootstrap 属多余，是冲突常见诱因",
+      "section": "技术债",
+      "done": true,
+      "created": "2026-11-23T16:12:37",
+      "doneAt": "2026-11-29T16:56:40"
+    },
+    {
+      "id": "t1",
+      "text": "**拔刀剑 JEI / HEI 合成表错乱修复**（下一个 mod）",
+      "section": "下一步",
+      "done": true,
+      "created": "2026-11-23T16:12:37",
+      "doneAt": "2026-11-29T16:57:01"
+    }
+  ]
 }

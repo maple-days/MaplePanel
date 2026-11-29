@@ -208,6 +208,25 @@ tr:hover td{background:#181d24}
 .bar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 .note{background:#1b2029;border:1px solid #2a3340;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#93a3b8;margin-bottom:12px}
 .warnbox{background:#241d10;border:1px solid #6b4a17;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#ffc46b;margin-bottom:12px}
+.cheat{background:#151a21;border:1px solid #2a3340;border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:12.5px}
+.cheat h4{margin:0 0 8px;font-size:12.5px;color:#8ea3bd;font-weight:600;letter-spacing:.02em}
+.cheat .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.cheat .lbl{width:46px;color:#6f819a;flex:none}
+.cheat button.code{background:#1d232c;border:1px solid #2b3542;color:#c3d2e6;border-radius:4px;padding:3px 8px;cursor:pointer;font:12px ui-monospace,Consolas,monospace}
+.cheat button.code:hover{border-color:#3f74e8;color:#fff}
+.cheat code{background:#0f1216;border:1px solid #232c38;border-radius:4px;padding:2px 6px;color:#dbe3ee}
+.cheat .tip{color:#6f819a;margin-top:6px;line-height:1.6}
+.pv{background:#0f1216;border:1px solid #232c38;border-radius:6px;padding:10px 12px;margin-bottom:12px;min-height:70px;
+    font:13px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.pv .h{color:#6f819a;font-size:12px;margin-bottom:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:14px;align-items:start}
+@media (max-width:1100px){.split{grid-template-columns:1fr}}
+.split .colright{position:sticky;top:10px}
+.pvside{background:#0f1216;border:1px solid #232c38;border-radius:8px;padding:10px 12px;
+        max-height:72vh;overflow:auto;font:13px/1.75 ui-monospace,Consolas,monospace;
+        white-space:pre-wrap;word-break:break-word}
+.pvside .h{position:sticky;top:-10px;background:#0f1216;padding:2px 0 8px;margin:-2px 0 6px;
+           color:#6f819a;font-size:12px;border-bottom:1px solid #1e2632}
 .warnbox div{margin:3px 0}
 h3{font-size:13px;color:#8fa3bd;margin:18px 0 8px}
 
@@ -321,7 +340,8 @@ function showTab(name){
   if(name==='todo') ED.todo.mount();
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-if(location.hash) showTab(location.hash.slice(1));
+/* 放在 setTimeout 里：ED.* 是 const，脚本顶部直接调会撞暂时性死区 */
+setTimeout(()=>{ if(location.hash) showTab(location.hash.slice(1)); }, 0);
 
 /* ---------- Mod 列表 ---------- */
 async function loadMods(){
@@ -380,7 +400,7 @@ $('#btnsave').onclick=async()=>{
 
 /* ---------- 文本编辑：一个文本框，一行一条 ---------- */
 const ED={};
-function makeEditor(target, mountId, hint, check){
+function makeEditor(target, mountId, hint, check, extra){
   const el=document.getElementById(mountId);
   const S={target:target, loaded:false, text:'', pairs:[], timer:null};
 
@@ -398,10 +418,15 @@ function makeEditor(target, mountId, hint, check){
       </div>
       <div class="note">${hint}<br><span class="muted">共 ${S.text.split('\n').length} 行 · 一行一条 · Ctrl+S 也能保存</span></div>
       ${warn}
-      <textarea id="box-${target}" spellcheck="false"></textarea>`;
+      ${extra && extra.top ? extra.top : ''}
+      ${(extra && extra.side)
+        ? `<div class="split"><div><textarea id="box-${target}" spellcheck="false"></textarea></div>
+             <div class="colright">${extra.side}</div></div>`
+        : `<textarea id="box-${target}" spellcheck="false"></textarea>`}`;
     const box=el.querySelector('#box-'+target);
     box.value=S.text;
     box.style.minHeight='60vh';
+    if(extra && extra.wire) extra.wire(box, el);
     box.addEventListener('input',()=>{
       S.text=box.value;
       if(check){ clearTimeout(S.timer); S.timer=setTimeout(()=>S.check(), 900); }
@@ -462,7 +487,91 @@ function makeEditor(target, mountId, hint, check){
 
 ED.tips  = makeEditor('tips',  'tab-tips',  '<b>tips.cfg · customTips</b>：一行一条，支持 § 与 &amp; 颜色代码。保存只替换这个多行块，文件其它设置不受影响。', true);
 ED.title = makeEditor('title', 'tab-title', '<b>bettertitlescreen.cfg · Text</b>：主菜单左侧的多行文本，支持 § 颜色代码。', true);
-ED.about = makeEditor('about', 'tab-about', '<b>mfnabout.cfg · body</b>：「关于」界面正文，一行一条，支持 &amp; 颜色代码。', true);
+/* 富文本速查表：防止忘了怎么写 */
+const MC_COLORS={'0':'#000000','1':'#0000aa','2':'#00aa00','3':'#00aaaa','4':'#aa0000','5':'#aa00aa',
+  '6':'#ffaa00','7':'#aaaaaa','8':'#555555','9':'#5555ff','a':'#55ff55','b':'#55ffff',
+  'c':'#ff5555','d':'#ff55ff','e':'#ffff55','f':'#ffffff'};
+
+function mcRich(text){
+  const out=[];
+  let color=null, bold=false, italic=false, under=false, strike=false;
+  const lines=String(text||'').split('\n');
+  for(const line of lines){
+    let html='';
+    for(let i=0;i<line.length;i++){
+      if(line[i]==='&' && i+1<line.length){
+        const c=line[++i].toLowerCase();
+        if(MC_COLORS[c]){ color=MC_COLORS[c]; }
+        else if(c==='l'){ bold=true; }
+        else if(c==='o'){ italic=true; }
+        else if(c==='n'){ under=true; }
+        else if(c==='m'){ strike=true; }
+        else if(c==='k'){ html+='<span style="opacity:.45">?</span>'; continue; }
+        else if(c==='r'){ color=null; bold=italic=under=strike=false; }
+        else { html+=esc('&'+c); }
+        continue;
+      }
+      const style=`${color?'color:'+color+';':''}${bold?'font-weight:700;':''}${italic?'font-style:italic;':''}${under?'text-decoration:underline;':''}`;
+      const body=esc(line[i]);
+      html += strike ? `<span style="${style}text-decoration:line-through">${body}</span>`
+                     : `<span style="${style}">${body}</span>`;
+    }
+    out.push(html);
+  }
+  return out.join('\n');
+}
+
+const ABOUT_EXTRA = (function(){
+  const colors=[['&0','黑'],['&1','深蓝'],['&2','深绿'],['&3','深青'],['&4','深红'],['&5','深紫'],
+                ['&6','金'],['&7','灰'],['&8','深灰'],['&9','蓝'],['&a','绿'],['&b','青'],
+                ['&c','红'],['&d','粉'],['&e','黄'],['&f','白']];
+  const styles=[['&l','粗体'],['&o','斜体'],['&n','下划线'],['&m','删除线'],['&k','乱码'],['&r','重置']];
+  const chips=arr=>arr.map(([c,n])=>`<button class="code" data-code="${c}">${c} ${n}</button>`).join('');
+
+  const top=`
+    <div class="cheat">
+      <h4>富文本写法（点一下插到光标处）</h4>
+      <div class="row"><span class="lbl">颜色</span>${chips(colors)}</div>
+      <div class="row"><span class="lbl">样式</span>${chips(styles)}</div>
+      <div class="row"><span class="lbl">示例</span>
+        <code>&amp;6MFn's About &amp;7v1.0.0</code> → 金色标题 + 灰色版本号
+      </div>
+      <div class="tip">
+        一行一条。&amp; 会被自动换成 §，想显示字面的 &amp; 做不到。<br>
+        颜色会持续到下一条颜色码或 &amp;r 重置；正文超长时游戏里支持滚轮翻页。
+      </div>
+    </div>`;
+
+  const side=`
+    <div class="pvside"><div class="h">实时预览</div><div id="pv-about"></div></div>`;
+
+  return {
+    top: top,
+    side: side,
+    wire(box, el){
+      const pv = el.querySelector('#pv-about');
+      const paint = () => {
+        if(!pv) return;
+        const txt = box.value;
+        pv.innerHTML = mcRich(txt) || '<span style="color:#4a5563">（空）</span>';
+      };
+      box.addEventListener('input', paint);
+      paint();
+      el.querySelectorAll('.cheat button.code').forEach(b=>{
+        b.onclick=()=>{
+          const code=b.dataset.code;
+          const s=box.selectionStart, e=box.selectionEnd;
+          box.value = box.value.slice(0,s) + code + box.value.slice(e);
+          box.selectionStart = box.selectionEnd = s + code.length;
+          box.focus();
+          box.dispatchEvent(new Event('input'));
+        };
+      });
+    }
+  };
+})();
+
+ED.about = makeEditor('about', 'tab-about', '<b>mfnabout.cfg · body</b>：「关于」界面正文，一行一条，支持 &amp; 颜色代码。', true, ABOUT_EXTRA);
 
 /* ---------- 待办 ---------- */
 ED.todo = (function(){
