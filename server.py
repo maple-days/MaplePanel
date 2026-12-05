@@ -531,7 +531,7 @@ function mcRich(text){
     for(let i=0;i<line2.length;i++){
       if((line2[i]==='&' || line2[i]==='§') && i+1<line2.length){
         const c=line2[++i].toLowerCase();
-        if(MC_COLORS[c]){ color=MC_COLORS[c]; }
+        if(MC_COLORS[c]){ color=MC_COLORS[c]; bold=italic=under=strike=false; }  // 颜色码会清空样式
         else if(c==='l'){ bold=true; }
         else if(c==='o'){ italic=true; }
         else if(c==='n'){ under=true; }
@@ -592,6 +592,8 @@ const ABOUT_EXTRA = (function(){
       <div class="tip">
         一行一条。&amp; 会被自动换成 §，想显示字面的 &amp; 做不到。<br>
         颜色会持续到下一条颜色码或 &amp;r 重置；正文超长时游戏里支持滚轮翻页。<br>
+        <b>顺序</b>：颜色码会<b>清空</b>所有样式，所以样式要写在颜色之后——
+        <code>&amp;9&amp;n</code> 正确，<code>&amp;n&amp;9</code> 会丢掉下划线。<br>
         <b>链接</b>：<code>[[文字|https://…]]</code> 只让文字可点击，<b>不加下划线也不改颜色</b>，
         样式仍由 &amp; 代码决定；游戏里悬停会变成系统手型光标并显示地址 tooltip。<br>
         只认 <code>http</code> / <code>https</code>；未闭合、缺网址、非 http 的一律当普通文字显示。<br>
