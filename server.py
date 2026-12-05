@@ -582,12 +582,20 @@ const ABOUT_EXTRA = (function(){
       <h4>富文本写法（点一下插到光标处）</h4>
       <div class="row"><span class="lbl">颜色</span>${chips(colors)}</div>
       <div class="row"><span class="lbl">样式</span>${chips(styles)}</div>
+      <div class="row"><span class="lbl">链接</span>
+        <button class="code" data-code="[[文字|https://]]">[[文字|https://]] 可点击</button>
+        <button class="code" data-code="[[https://]]">[[https://]] 只显示网址</button>
+      </div>
       <div class="row"><span class="lbl">示例</span>
         <code>&amp;6MFn's About &amp;7v1.0.0</code> → 金色标题 + 灰色版本号
       </div>
       <div class="tip">
         一行一条。&amp; 会被自动换成 §，想显示字面的 &amp; 做不到。<br>
-        颜色会持续到下一条颜色码或 &amp;r 重置；正文超长时游戏里支持滚轮翻页。
+        颜色会持续到下一条颜色码或 &amp;r 重置；正文超长时游戏里支持滚轮翻页。<br>
+        <b>链接</b>：<code>[[文字|https://…]]</code> 只让文字可点击，<b>不加下划线也不改颜色</b>，
+        样式仍由 &amp; 代码决定；游戏里悬停会变成系统手型光标并显示地址 tooltip。<br>
+        只认 <code>http</code> / <code>https</code>；未闭合、缺网址、非 http 的一律当普通文字显示。<br>
+        <span class="muted">目前只有「关于文本」支持链接，标题文本不支持。</span>
       </div>
     </div>`;
 
