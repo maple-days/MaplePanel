@@ -492,29 +492,61 @@ const MC_COLORS={'0':'#000000','1':'#0000aa','2':'#00aa00','3':'#00aaaa','4':'#a
   '6':'#ffaa00','7':'#aaaaaa','8':'#555555','9':'#5555ff','a':'#55ff55','b':'#55ffff',
   'c':'#ff5555','d':'#ff55ff','e':'#ffff55','f':'#ffffff'};
 
+/* 把一行切成 [{text,url}]：[[文字|url]] → {text:'文字',url}；不合法的原样当文本 */
+function splitLinks(line){
+  const segs=[]; let i=0;
+  while(i<line.length){
+    const open=line.indexOf('[[',i);
+    if(open<0){ segs.push({text:line.slice(i)}); break; }
+    if(open>i) segs.push({text:line.slice(i,open)});
+    const close=line.indexOf(']]',open+2);
+    if(close<0){ segs.push({text:line.slice(open)}); break; }
+    const inner=line.slice(open+2,close);
+    const bar=inner.indexOf('|');
+    const label=bar<0?inner:inner.slice(0,bar);
+    const url=(bar<0?inner:inner.slice(bar+1)).trim();
+    if(/^https?:\/\//i.test(url) && label.trim()){
+      segs.push({text:label,url:url});
+    }else{
+      segs.push({text:'[['+inner+']]'});
+    }
+    i=close+2;
+  }
+  return segs;
+}
+
 function mcRich(text){
   const out=[];
   let color=null, bold=false, italic=false, under=false, strike=false;
   const lines=String(text||'').split('\n');
   for(const line of lines){
     let html='';
-    for(let i=0;i<line.length;i++){
-      if((line[i]==='&' || line[i]==='§') && i+1<line.length){
-        const c=line[++i].toLowerCase();
+    for(const seg of splitLinks(line)){
+    const linkOpen = seg.url
+      ? '<a href="'+esc(seg.url)+'" target="_blank" rel="noreferrer" title="'+esc(seg.url)+'" style="color:inherit;text-decoration:none">'
+      : '';
+    const linkClose = seg.url ? '</a>' : '';
+    let segHtml='';
+    const line2 = seg.text;
+    for(let i=0;i<line2.length;i++){
+      if((line2[i]==='&' || line2[i]==='§') && i+1<line2.length){
+        const c=line2[++i].toLowerCase();
         if(MC_COLORS[c]){ color=MC_COLORS[c]; }
         else if(c==='l'){ bold=true; }
         else if(c==='o'){ italic=true; }
         else if(c==='n'){ under=true; }
         else if(c==='m'){ strike=true; }
-        else if(c==='k'){ html+='<span style="opacity:.45">?</span>'; continue; }
+        else if(c==='k'){ segHtml+='<span style="opacity:.45">?</span>'; continue; }
         else if(c==='r'){ color=null; bold=italic=under=strike=false; }
-        else { html+=esc(line[i-1]+c); }
+        else { segHtml+=esc(line2[i-1]+c); }
         continue;
       }
       const style=`${color?'color:'+color+';':''}${bold?'font-weight:700;':''}${italic?'font-style:italic;':''}${under?'text-decoration:underline;':''}`;
-      const body=esc(line[i]);
-      html += strike ? `<span style="${style}text-decoration:line-through">${body}</span>`
-                     : `<span style="${style}">${body}</span>`;
+      const body=esc(line2[i]);
+      segHtml += strike ? `<span style="${style}text-decoration:line-through">${body}</span>`
+                        : `<span style="${style}">${body}</span>`;
+    }
+    html += linkOpen + segHtml + linkClose;
     }
     out.push(html);
   }

@@ -200,11 +200,15 @@ load();
 # ------------------------------------------------------------------ 相似度检查
 
 # Tip 里这些字符不参与比较（标点、空白），否则"句式相似但内容不同"会被误判
+# [[文字|url]] → 只留文字；查重时链接不同不该算"相似"
+_LINK = re.compile(r"\[\[([^\]|]*)(?:\|[^\]]*)?\]\]")
+
 _NOISE = re.compile(r"[\s，。！？、．…~～!?,.:;；：\u3000\"'“”‘’（）()\[\]【】]+")
 
 
 def _norm(s):
-    return _NOISE.sub("", s or "").lower()
+    s = _LINK.sub(lambda m: m.group(1), s or "")
+    return _NOISE.sub("", s).lower()
 
 
 def similar_pairs(lines, threshold=0.8):
