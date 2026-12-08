@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-05T16:59:10",
+  "updated": "2026-12-09T01:42:35",
   "sections": [
     "下一步",
     "内容与编排",
@@ -12,27 +12,27 @@
   "items": [
     {
       "id": "t3",
-      "text": "**每日任务实现**：策划已完成（`MFn's Daily Task 与 Currency 策划 v0.1.md`），v0.1 待开发",
+      "text": "**每日任务实现**：策划已完成（`MFn's Daily Task 与 Currency 策划 v0.1.md`），v0.1 待开发（归档：与「不给玩家目标」的定位相悖；引导改为 Patchouli 机制册 + 刀谱索引）",
       "section": "内容与编排",
-      "done": false,
+      "done": true,
       "created": "2026-11-23T16:12:37",
-      "doneAt": null
+      "doneAt": "2026-12-09T01:42:35"
     },
     {
       "id": "t4",
-      "text": "**枫币 mod**：与每日任务配套；定位是\"今天也好好过了\"的凭证，不是货币",
+      "text": "**枫币 mod**：与每日任务配套；定位是\"今天也好好过了\"的凭证，不是货币（归档：与「不给玩家目标」的定位相悖；引导改为 Patchouli 机制册 + 刀谱索引）",
       "section": "内容与编排",
-      "done": false,
+      "done": true,
       "created": "2026-11-23T16:12:37",
-      "doneAt": null
+      "doneAt": "2026-12-09T01:42:35"
     },
     {
       "id": "t5",
-      "text": "**FTB Quests 里程碑章节**：先用游戏内编辑模式做「日常」样本，验证手感",
+      "text": "**FTB Quests 里程碑章节**：先用游戏内编辑模式做「日常」样本，验证手感（归档：与「不给玩家目标」的定位相悖；引导改为 Patchouli 机制册 + 刀谱索引）",
       "section": "内容与编排",
-      "done": false,
+      "done": true,
       "created": "2026-11-23T16:12:37",
-      "doneAt": null
+      "doneAt": "2026-12-09T01:42:35"
     },
     {
       "id": "t6",
@@ -84,10 +84,50 @@
     },
     {
       "id": "t20",
-      "text": "每日任务必须**按玩家独立结算**",
+      "text": "每日任务必须**按玩家独立结算**（归档：与「不给玩家目标」的定位相悖；引导改为 Patchouli 机制册 + 刀谱索引）",
       "section": "多人",
-      "done": false,
+      "done": true,
       "created": "2026-11-23T16:12:37",
+      "doneAt": "2026-12-09T01:42:35"
+    },
+    {
+      "id": "t23",
+      "text": "制作整合包介绍网站（不急）",
+      "section": "下一步",
+      "done": false,
+      "created": "2026-12-06T00:18:51",
+      "doneAt": null
+    },
+    {
+      "id": "t24",
+      "text": "**露台系列 CrT 合成脚本**：给「露台」系列补可合成配方（当前多为战利品/无配方），用 CraftTweaker 统一材料成本",
+      "section": "内容与编排",
+      "done": false,
+      "created": "2026-12-08T21:15:29",
+      "doneAt": null
+    },
+    {
+      "id": "t25",
+      "text": "**BladeDump 加前置刀列**：导出觉醒/锻造配方的 inputBlade（读 `RecipeAwakeBlade.requiredStateBlade`），画出刀刃进化图",
+      "section": "内容与编排",
+      "done": false,
+      "created": "2026-12-09T01:42:35",
+      "doneAt": null
+    },
+    {
+      "id": "t26",
+      "text": "**拔刀剑分层表**：按 攻击×耐久×获取成本 分 T0–T4，每档只留 3–5 把代表刀",
+      "section": "内容与编排",
+      "done": false,
+      "created": "2026-12-09T01:42:35",
+      "doneAt": null
+    },
+    {
+      "id": "t27",
+      "text": "**Patchouli《剑术》卷**：1.12.2 真实机制（耀魂/觉醒/SA/居合/修刀），借 SilverLighting 的章节写法但按 r33 重写",
+      "section": "内容与编排",
+      "done": false,
+      "created": "2026-12-09T01:42:35",
       "doneAt": null
     }
   ],
